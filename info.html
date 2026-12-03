@@ -379,6 +379,8 @@ select[hidden]{display:none}
 .ig-table th,.ig-table td{padding:7px 8px;border-bottom:1px solid var(--border-subtle);text-align:right;white-space:nowrap}
 .ig-table th:first-child,.ig-table td:first-child{text-align:left}
 .ig-table thead th{font-size:12px;font-weight:600;color:var(--text-secondary)}
+.ig-table.em th,.ig-table.em td{padding:6px 4px;font-size:12.5px}
+.ig-table.em th{white-space:normal;line-height:1.3}
 .ig-table td.lo{color:#2E7D32;font-weight:700}
 .ig-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:12.5px;color:var(--text-secondary)}
 .ig-legend i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:middle;border-radius:2px}
@@ -413,6 +415,12 @@ select[hidden]{display:none}
 @media (max-width:980px){.ig-kpis{grid-template-columns:minmax(0,1fr)}.ig-body,.ig-body.even,.ig-pair{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.ig-hero{padding:24px 20px;border-radius:18px}.ig-hero h1{font-size:23px}.ig-kpi .big{font-size:30px}.ig-sec-head h2{font-size:19px}.ig-kpis{gap:10px}.ig-kpi{padding:16px}}
 @media (max-width:420px){nav.main a{padding:0 5px;font-size:12.5px} .brand b{font-size:14px} .brand::before{width:8px!important;height:8px!important} .top-in{gap:6px}}
+.disclaim{margin:10px 0 0;padding:10px 16px;background:#FFFBE6;border:1px solid #FFE58F;border-radius:10px;font-size:13px;line-height:1.6;color:#5c4a00;word-break:keep-all}
+.disclaim a{color:#5c4a00;text-decoration:underline;text-underline-offset:2px}
+.ig-hero p.src{margin-top:8px;font-size:13.5px;color:var(--text-tertiary)}
+.ig-table.pol th,.ig-table.pol td{text-align:left;vertical-align:top}
+.ig-table.pol a{color:#111;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:640px){.brand{flex:0 0 auto;min-width:0} nav.main{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none} nav.main::-webkit-scrollbar{display:none} nav.main a{flex:0 0 auto;white-space:nowrap}}
 </style>
 </head>
 <body data-gas="co2">
@@ -425,18 +433,22 @@ select[hidden]{display:none}
       <a href="index.html#compare">시도 비교</a>
       <a href="index.html#about">데이터·방법</a>
       <a href="info.html" class="active" aria-current="page">주요 정보</a>
+      <a href="glossary.html">용어 풀이</a>
+      <a href="index.html#download">내려받기</a>
     </nav>
   </div>
   <div class="wrap brand-sub">지자체별 온실가스 배출량 및 농도 <em>(국제 공개 데이터 및 대기 역추적 기법에 기반한 추정 데이터)</em></div>
 </header>
 
 <main class="wrap" id="info">
-  <div class="ig-credit">본 정보는 기상청의 국가연구개발과제 지원을 받아 연세대학교 미기상학 연구실에서 개발하였습니다.<br>
-    관련 문의 및 수정 제안: 연세대학교 미기상학 연구실 (<a href="https://eapl.yonsei.ac.kr" target="_blank" rel="noopener">https://eapl.yonsei.ac.kr</a> / <a href="mailto:jhong@yonsei.ac.kr">jhong@yonsei.ac.kr</a>)</div>
+  <div class="ig-credit">본 정보는 기상청의 국가연구개발과제 지원과 국립환경과학원 대기질통합예보센터의 학술용역 지원을 받아 연세대학교 미기상학 연구실에서 개발하였습니다.<br>
+    관련 문의 및 수정 제안: 연세대학교 미기상학 연구실 (<a href="https://eapl.yonsei.ac.kr" target="_blank" rel="noopener">https://eapl.yonsei.ac.kr</a> / <a href="mailto:jhong@yonsei.ac.kr">jhong@yonsei.ac.kr</a>) · <a href="mailto:jhong@yonsei.ac.kr?subject=%5B%EC%98%A8%EC%8B%A4%EA%B0%80%EC%8A%A4%20%ED%8F%AC%ED%84%B8%5D%20%EC%9D%98%EA%B2%AC%C2%B7%EC%88%98%EC%A0%95%20%EC%A0%9C%EC%95%88&body=%EC%A7%80%EC%97%AD%28%EC%8B%9C%EB%8F%84%C2%B7%EC%8B%9C%EA%B5%B0%EA%B5%AC%29%3A%0A%EA%B8%B0%EC%B2%B4%28CO2%C2%B7CH4%C2%B7N2O%29%3A%0A%EC%97%B0%EB%8F%84%3A%0A%EB%82%B4%EC%9A%A9%3A%0A">의견 보내기</a></div>
+  <div class="disclaim" role="note">이 페이지의 값은 대기 관측 기반 추정(대기 역산)으로 계산한 연구 결과이며 국가 공식 통계가 아닙니다. 국가 온실가스 통계는 <a href="https://www.gir.go.kr" target="_blank" rel="noopener">온실가스종합정보센터(GIR)</a>에서 확인하세요.</div>
   <section class="ig-hero">
     <span class="eyebrow">주요 정보 · 2014–2020년 남한</span>
     <h1>대기 관측으로 거꾸로 추적한 남한의 온실가스 배출과 산림 흡수</h1>
     <p>WRF-Chem/DART 대기 역산(국립기상과학원 운영 체계, 2014–2020년)으로 추정한 배출량과 산림 흡수량을 국가 온실가스 인벤토리와 비교했습니다. 관측소 배경농도를 어떻게 정하느냐가 배출량 추정에 얼마나 중요한지도 함께 정리했습니다.</p>
+    <p class="src">이 페이지의 그림은 국립기상과학원 운영 체계의 2014–2020년 국가 단위 결과입니다. 대시보드는 2015–2020년(2025년 잠정) 값을 명목 격자 면적과 17개 시도 육지 경계로 집계해, 같은 해라도 값이 약 7% 작습니다(2020년 CO₂ 542.4 Mt vs 580.0 Mt).</p>
     <div class="ig-kpis">
       <div class="ig-kpi"><div class="lab">CO₂ 배출량 · 대기 관측 추정 vs 인벤토리</div><div class="big word">다소 작음</div><div class="desc">대기 관측으로 추정한 CO₂ 배출량은 국가 인벤토리보다 다소 작음(2014–2020년)</div></div>
       <div class="ig-kpi"><div class="lab">CH₄ 배출량 · 대기 관측 추정 vs 인벤토리</div><div class="big word">다소 큼</div><div class="desc">대기 관측으로 추정한 CH₄ 배출량은 국가 인벤토리보다 다소 큼(2014–2020년)</div></div>
@@ -477,23 +489,38 @@ select[hidden]{display:none}
     <a href="#s3"><b>3</b>흡수의 계절 변화</a>
     <a href="#s4"><b>4</b>배출원과 관측소</a>
     <a href="#s5"><b>5</b>배경농도의 영향</a>
+    <a href="#s6"><b>6</b>정책 활용 안내</a>
   </nav>
 
   <section class="ig-sec" id="s1">
     <div class="ig-sec-head"><span class="ig-num">1</span><div><h2>역산 배출량과 국가 인벤토리</h2><p class="msg">대기 관측으로 추정한 배출량은 국가 인벤토리에 비해 CO₂는 다소 작고, CH₄는 다소 큽니다.</p></div></div>
     <div class="ig-body even">
-      <figure class="ig-fig"><a href="figures/5.png" target="_blank" rel="noopener" title="원본 크기로 보기"><img src="figures/5.png" alt="2014–2020년 CO₂·CH₄ 연간 배출량: 역산 사전·사후 추정과 국가 인벤토리 비교" loading="lazy"></a><figcaption>(a) CO₂, (b) CH₄ 연간 배출량. 하늘색: 역산 사전(prior), 남색: 역산 사후(posterior), 회색: 국가 인벤토리(GIR) + LULUCF(산림지 제외).</figcaption></figure>
+      <figure class="ig-fig"><a href="figures/5.png" target="_blank" rel="noopener" title="원본 크기로 보기"><img src="figures/5.png" alt="2014–2020년 CO₂·CH₄ 연간 배출량: 역산 사전·사후 추정과 국가 인벤토리 비교" loading="lazy"></a><figcaption>(a) CO₂, (b) CH₄ 연간 배출량. 하늘색: 역산 사전(prior), 남색: 역산 사후(posterior), 회색: 국가 인벤토리(GIR) 총배출량(LULUCF 제외).</figcaption></figure>
       <div class="ig-points">
         <div class="ig-stats">
-          <div class="ig-stat"><div class="n">약 584 Mt</div><div class="t">2020년 CO₂ 역산 사후 추정<br>(인벤토리 약 624 Mt)</div></div>
-          <div class="ig-stat"><div class="n">약 51 Mt</div><div class="t">2020년 CH₄ 역산 사후 추정, CO₂eq<br>(인벤토리 약 36 Mt)</div></div>
+          <div class="ig-stat"><div class="n">580.0 Mt</div><div class="t">2020년 CO₂ 역산 사후 추정<br>(국가 인벤토리 622.5 Mt, LULUCF 제외)</div></div>
+          <div class="ig-stat"><div class="n">51.4 Mt</div><div class="t">2020년 CH₄ 역산 사후 추정, CO₂eq<br>(국가 인벤토리 35.5 Mt, LULUCF 제외)</div></div>
         </div>
+        <table class="ig-table em">
+          <thead><tr><th>연도</th><th>CO₂<br>사전</th><th>CO₂<br>사후</th><th>CO₂<br>인벤토리</th><th>CH₄<br>사전</th><th>CH₄<br>사후</th><th>CH₄<br>인벤토리</th></tr></thead>
+          <tbody>
+            <tr><td>2014</td><td>604.1</td><td>584.2</td><td>644.5</td><td>45.3</td><td>46.0</td><td>37.8</td></tr>
+            <tr><td>2015</td><td>624.0</td><td>604.6</td><td>648.7</td><td>45.8</td><td>46.2</td><td>38.0</td></tr>
+            <tr><td>2016</td><td>650.0</td><td>640.0</td><td>659.0</td><td>46.2</td><td>46.9</td><td>37.8</td></tr>
+            <tr><td>2017</td><td>650.9</td><td>632.9</td><td>675.2</td><td>46.6</td><td>47.0</td><td>37.7</td></tr>
+            <tr><td>2018</td><td>652.6</td><td>633.7</td><td>696.2</td><td>46.9</td><td>47.3</td><td>37.1</td></tr>
+            <tr><td>2019</td><td>632.6</td><td>613.0</td><td>672.1</td><td>47.7</td><td>48.6</td><td>35.8</td></tr>
+            <tr><td>2020</td><td>597.1</td><td>580.0</td><td>622.5</td><td>51.0</td><td>51.4</td><td>35.5</td></tr>
+          </tbody>
+        </table>
+        <p style="margin:-8px 0 14px;font-size:12.5px;color:var(--text-tertiary)">단위: CO₂ Mt CO₂/yr, CH₄ Mt CO₂eq/yr(GWP 28). 역산 값은 원자료(시간별 역산 산출물)에서 다시 계산한 값입니다. 국가 인벤토리는 2026년 국가 온실가스 인벤토리(1990–2024)의 총배출량으로, 산림지 흡수를 포함한 LULUCF 전체를 뺀 값입니다. 역산의 배출량은 인위적 배출만 추정하고 생물권 플럭스는 생태계 순교환량(NEE)으로 따로 다루므로, LULUCF를 모두 빼고 비교합니다.</p>
         <h3>핵심</h3>
         <ul>
-          <li><b>CO₂</b>: 대기 관측으로 추정한 배출량이 매년 인벤토리보다 다소 작습니다. 관측으로 보정하면 사전 추정보다 약 2–3% 줄어듭니다.</li>
-          <li><b>CH₄</b>: 대기 관측으로 추정한 배출량이 인벤토리보다 다소 큽니다. 역산 추정은 2014년 약 46 Mt에서 2020년 약 51 Mt CO₂eq로 늘었지만, 인벤토리는 약 38 Mt에서 36 Mt으로 줄었습니다.</li>
+          <li><b>CO₂</b>: 대기 관측으로 추정한 배출량이 매년 인벤토리 총배출량보다 3–9%(평균 7%) 작습니다. 관측으로 보정하면 사전 추정보다 1.5–3.3%(7년 평균 2.8%) 줄어듭니다.</li>
+          <li><b>CH₄</b>: 대기 관측으로 추정한 배출량이 인벤토리보다 다소 큽니다. 역산 추정은 2014년 46.0 Mt에서 2020년 51.4 Mt CO₂eq로 늘었지만, 인벤토리는 37.8 Mt에서 35.5 Mt으로 줄었습니다.</li>
           <li>CH₄는 관측 보정 후에도 사전 추정(EDGAR)과 거의 같아, 차이의 원인은 배출원별 검증이 필요합니다.</li>
           <li><b>온실가스종합정보센터(GIR)의 정밀 자료</b>(시설·부문별 배출 정보 등)가 제공되면 사전 추정을 개선해 보다 정확한 추정이 가능합니다.</li>
+          <li>대시보드의 2020년 CO₂ 배출량(542.4 Mt)과 이 값(580.0 Mt)의 차이(약 38 Mt)는 집계 방식 때문입니다. ① 격자 면적: 이 값은 지도 투영 보정을 반영한 실제 격자 면적(평균 약 4% 큼)을, 대시보드는 명목 면적(81 km²)을 씁니다(약 25 Mt). ② 경계: 이 값은 남한에 조금이라도 걸친 해안·접경 격자를 통째로 더하고, 대시보드는 시도 경계 안의 육지 비율만큼만 나눕니다(약 12 Mt).</li>
         </ul>
       </div>
     </div>
@@ -529,7 +556,7 @@ select[hidden]{display:none}
           <li>인벤토리는 산림 면적과 나이·생장량 통계로, 대기 역산은 그해 날씨에 따른 광합성과 호흡으로 흡수량을 추정하므로 연도별 변동이 다르게 나타납니다.</li>
           <li>여기서 산림 흡수량은 대시보드의 생태계 흡수량(산림·농경지·기타 식생 전체) 가운데 산림 비율에 해당하는 부분입니다.</li>
         </ul>
-        <p style="margin-top:10px;font-size:12.5px;color:var(--text-tertiary)">표의 값은 그림에서 읽은 근삿값(Mt CO₂/yr)입니다.</p>
+        <p style="margin-top:10px;font-size:12.5px;color:var(--text-tertiary)">표의 값은 그림에서 읽은 근삿값(Mt CO₂/yr)입니다. 원자료 재계산은 그림 작성에 쓴 산림 비율 정의를 확인한 뒤 반영할 예정입니다.</p>
       </div>
     </div>
   </section>
@@ -587,16 +614,45 @@ select[hidden]{display:none}
     </div>
   </section>
 
+  <section class="ig-sec" id="s6">
+    <div class="ig-sec-head"><span class="ig-num">6</span><div><h2>정책 활용 안내</h2><p class="msg">이 사이트의 값은 국가 감축목표(NDC)·국가 통계와 포함 범위가 달라, 목표 달성 여부가 아니라 배출 추세와 인벤토리 검증에 쓰는 것이 알맞습니다.</p></div></div>
+    <div class="ig-body even">
+      <div class="ig-points">
+        <h3>국가 목표·공식 통계와의 관계</h3>
+        <table class="ig-table pol">
+          <thead><tr><th>구분</th><th>내용</th><th>포함 범위</th></tr></thead>
+          <tbody>
+            <tr><td>2030 NDC</td><td style="white-space:normal">2018년 대비 40% 감축</td><td style="white-space:normal">모든 온실가스, LULUCF 흡수원 회계 포함</td></tr>
+            <tr><td><a href="https://www.newsis.com/view/NISX20251110_0003397350" target="_blank" rel="noopener">2035 NDC</a></td><td style="white-space:normal">2018년 순배출량 7억 4,230만 t 대비 53–61% 감축</td><td style="white-space:normal">모든 온실가스, 순배출량 기준</td></tr>
+            <tr><td><a href="https://www.gir.go.kr/home/index.do?menuId=36" target="_blank" rel="noopener">국가 통계</a></td><td style="white-space:normal">2024년 총배출량 6억 9,159만 t, 순배출량 6억 4,682만 t CO₂eq (2018년 대비 각각 11.2%, 12.3% 감소)</td><td style="white-space:normal">모든 온실가스, 총배출량은 LULUCF 제외</td></tr>
+            <tr><td><a href="https://www.gir.go.kr/home/index.do?menuId=36" target="_blank" rel="noopener">지역 통계</a></td><td style="white-space:normal">17개 시도·시군구 배출량 2010–2023년(직접·간접 배출, 부문별)</td><td style="white-space:normal">모든 온실가스, 지역 경계 안 배출. 총배출량은 LULUCF 제외</td></tr>
+            <tr><td>이 사이트</td><td style="white-space:normal">CO₂·CH₄ 배출량(대기 역산), 생태계 순교환량, N₂O(EDGAR)</td><td style="white-space:normal">3개 기체, 자연 생태계 흡수 포함(회계상 흡수원과 다름)</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:12.5px;color:var(--text-tertiary);margin-top:6px">국가 통계는 2026년 국가 온실가스 인벤토리(1990–2024, 2026-10-30 공표), 지역 통계는 2025년 지역 온실가스 인벤토리(2010–2023, 2025-12-31 공표) 기준이며 모두 온실가스종합정보센터 자료입니다. 이 사이트(하향식)와 비교하는 모든 숫자와 그림에는 국가·지역 통계 모두 LULUCF를 뺀 총배출량을 씁니다. 이 사이트의 값과 직접 더하거나 빼지 않습니다.</p>
+      </div>
+      <div class="ig-points">
+        <h3>활용할 때</h3>
+        <ul>
+          <li><b>쓸 수 있는 곳</b>: 국가·지역 인벤토리 검증, 배출 추세 확인, 배출 집중 지역 파악, 관측망 확충 계획</li>
+          <li><b>쓰면 안 되는 곳</b>: 배출권 할당·정산, 지자체 감축 실적 평가, 개별 시설 배출량 산정</li>
+          <li><b>CH₄ 우선 검증 배출원</b>: 대기 관측 추정 CH₄가 인벤토리보다 다소 크므로, 매립지·하·폐수 처리·축산·벼 재배의 활동자료와 배출계수를 우선 검토할 필요가 있습니다.</li>
+          <li><b>인용 형식</b>: "WRF-Chem/DART 대기 역산 추정치(연세대학교 미기상학 연구실, 2026)" — 자세한 인용 문구는 <a href="index.html#about">데이터·방법</a>에 있습니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <div class="ig-note">
     <b>읽을 때 유의할 점</b>
     <ul>
-      <li>본문의 수치는 그림에서 읽은 근삿값입니다. 정확한 값은 원자료를 확인해 주세요.</li>
+      <li>1번 그림과 표의 배출량은 원자료에서 다시 계산한 값이고, 2–5번 그림의 수치는 그림에서 읽은 근삿값입니다.</li>
       <li>역산 결과는 EDGAR를 초기 추정(사전)으로 쓰므로 국가 통계와 다를 수 있고, 불확실성을 내포합니다.</li>
-      <li>국가 인벤토리 비교값은 GIR 배출량에 LULUCF(산림지 제외)를 더한 값이며, 역산과 산정 범위가 완전히 같지는 않습니다.</li>
+      <li>국가 인벤토리 비교값은 GIR 총배출량(LULUCF 전체 제외)이며, 역산과 산정 범위가 완전히 같지는 않습니다.</li>
     </ul>
   </div>
 
-  <footer>데이터: WRF-Chem/DART 대기 역산 (Kwon et al., 2026; Hong et al., 2026), 국가 온실가스 인벤토리(GIR), EDGAR · 연구용 추정치(공식 통계 아님)</footer>
+  <footer>데이터: WRF-Chem/DART 대기 역산 (Kwon et al., 2026; Hong et al., 2026), 국가 온실가스 인벤토리(GIR), EDGAR · 갱신 2026-12-03</footer>
 </main>
 <script>
 (function(){
