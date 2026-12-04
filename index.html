@@ -358,7 +358,7 @@ select[hidden]{display:none}
   .refs li{padding:14px}
 }
 @media (max-width:420px){nav.main a{padding:0 6px;font-size:12.5px} .brand b{font-size:14px} .brand::before{width:8px!important;height:8px!important} .top-in{gap:6px}}
-.ig-credit{margin:20px 0 0;padding:12px 16px;border-left:3px solid var(--red);background:#fff;font-size:13.5px;line-height:1.7;color:var(--text-secondary);word-break:keep-all;overflow-wrap:anywhere}
+.ig-credit{margin:0 0 40px;padding:12px 16px;border-left:3px solid var(--red);background:#fff;font-size:13.5px;line-height:1.7;color:var(--text-secondary);word-break:keep-all;overflow-wrap:anywhere}
 .ig-credit a{color:#111;text-decoration:underline;text-underline-offset:2px}
 .disclaim{margin:10px 0 0;padding:10px 16px;background:#FFFBE6;border:1px solid #FFE58F;border-radius:10px;font-size:13px;line-height:1.6;color:#5c4a00;word-break:keep-all}
 .disclaim a{color:#5c4a00;text-decoration:underline;text-underline-offset:2px}
@@ -449,8 +449,6 @@ table.map-t thead th{font-size:12px;color:var(--text-secondary);font-weight:600}
 </header>
 
 <main class="wrap" id="app">
-  <div class="ig-credit">본 정보는 기상청의 국가연구개발과제 지원과 대기질통합예보센터의 학술용역 지원을 받아 연세대학교 미기상학 연구실에서 개발하였습니다.<br>
-    관련 문의 및 수정 제안: 연세대학교 미기상학 연구실 (<a href="https://eapl.yonsei.ac.kr" target="_blank" rel="noopener">https://eapl.yonsei.ac.kr</a> / <a href="mailto:jhong@yonsei.ac.kr">jhong@yonsei.ac.kr</a>) · <a href="mailto:jhong@yonsei.ac.kr?subject=%5B%EC%98%A8%EC%8B%A4%EA%B0%80%EC%8A%A4%20%ED%8F%AC%ED%84%B8%5D%20%EC%9D%98%EA%B2%AC%C2%B7%EC%88%98%EC%A0%95%20%EC%A0%9C%EC%95%88&body=%EC%A7%80%EC%97%AD%28%EC%8B%9C%EB%8F%84%C2%B7%EC%8B%9C%EA%B5%B0%EA%B5%AC%29%3A%0A%EA%B8%B0%EC%B2%B4%28CO2%C2%B7CH4%C2%B7N2O%29%3A%0A%EC%97%B0%EB%8F%84%3A%0A%EB%82%B4%EC%9A%A9%3A%0A">의견 보내기</a></div>
   <div class="disclaim" role="note">이 사이트의 값은 대기 관측 기반 추정(대기 역산)으로 계산한 연구 결과이며 국가 공식 통계가 아닙니다. 국가 온실가스 통계는 <a href="https://www.gir.go.kr" target="_blank" rel="noopener">온실가스종합정보센터(GIR)</a>에서 확인하세요.</div>
   <section id="dashboard">
     <div class="gasbar">
@@ -701,6 +699,8 @@ table.map-t thead th{font-size:12px;color:var(--text-secondary);font-weight:600}
     </div>
     <footer>데이터: WRF-Chem/DART 대기 역산 (Kwon et al., 2026; Hong et al., 2026) · 지도 경계: 2018년 행정구역 · 데이터 갱신 2026-10-27(2015–2020년 매시 산출물 반영)</footer>
   </section>
+  <div class="ig-credit">본 정보는 기상청의 국가연구개발과제 지원과 대기질통합예보센터의 학술용역 지원을 받아 연세대학교 미기상학 연구실에서 개발하였습니다.<br>
+    관련 문의 및 수정 제안: 연세대학교 미기상학 연구실 (<a href="https://eapl.yonsei.ac.kr" target="_blank" rel="noopener">https://eapl.yonsei.ac.kr</a> / <a href="mailto:jhong@yonsei.ac.kr">jhong@yonsei.ac.kr</a>) · <a href="mailto:jhong@yonsei.ac.kr?subject=%5B%EC%98%A8%EC%8B%A4%EA%B0%80%EC%8A%A4%20%ED%8F%AC%ED%84%B8%5D%20%EC%9D%98%EA%B2%AC%C2%B7%EC%88%98%EC%A0%95%20%EC%A0%9C%EC%95%88&body=%EC%A7%80%EC%97%AD%28%EC%8B%9C%EB%8F%84%C2%B7%EC%8B%9C%EA%B5%B0%EA%B5%AC%29%3A%0A%EA%B8%B0%EC%B2%B4%28CO2%C2%B7CH4%C2%B7N2O%29%3A%0A%EC%97%B0%EB%8F%84%3A%0A%EB%82%B4%EC%9A%A9%3A%0A">의견 보내기</a></div>
 </main>
 <div class="tip" id="tip"></div>
 
