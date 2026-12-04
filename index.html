@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>온실가스 포털: 지자체별 온실가스 배출량 및 농도</title>
+<script>/* 내려받기 페이지(index.html?page=download): 대시보드 대신 내려받기만 보여 줌 */
+if(new URLSearchParams(location.search).get('page')==='download'){document.documentElement.dataset.page='download';document.title='데이터 내려받기 · 온실가스 포털';}</script>
 <meta name="color-scheme" content="light">
 <meta name="description" content="WRF-Chem/DART 대기 역산으로 추정한 시도별 CO₂·CH₄ 농도, 배출량, 생태계 흡수량">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
@@ -91,7 +93,10 @@ select:focus{outline:none;border-color:var(--color-primary-500);box-shadow:0 0 0
 .grid-main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;margin-top:8px}
 .grid-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
 .stack{display:flex;flex-direction:column;gap:16px;min-width:0}
-section{scroll-margin-top:80px}
+section{scroll-margin-top:80px} #refs{scroll-margin-top:90px}
+/* 내려받기는 별도 페이지(?page=download)로만 보임 */
+html[data-page="download"] #dashboard,html[data-page="download"] #compare,html[data-page="download"] #about{display:none}
+html:not([data-page="download"]) #download{display:none}
 h2.sec{font-size:20px;font-weight:600;line-height:1.4;margin:40px 0 4px}
 p.secdesc{color:var(--text-secondary);margin-bottom:16px}
 
@@ -442,7 +447,7 @@ table.map-t thead th{font-size:12px;color:var(--text-secondary);font-weight:600}
       <a href="#about">데이터·방법</a>
       <a href="info.html">주요 정보</a>
       <a href="glossary.html">용어 풀이</a>
-      <a href="#download">내려받기</a>
+      <a href="index.html?page=download">내려받기</a>
     </nav>
   </div>
   <div class="wrap brand-sub">지자체별 온실가스 배출량 및 농도 <em>(국제 공개 데이터 및 대기 역추적 기법에 기반한 추정 데이터)</em></div>
@@ -540,7 +545,7 @@ table.map-t thead th{font-size:12px;color:var(--text-secondary);font-weight:600}
     <h2 class="sec">데이터 내려받기</h2>
     <p class="secdesc">화면에 보이는 값을 표(CSV, 엑셀에서 바로 열림)로 내려받거나, 격자 원자료(NetCDF)를 받을 수 있습니다 · 열 설명과 이용 안내는 데이터 설명서(PDF)에 있습니다</p>
     <div class="card dl-free">
-      <div class="dl-row"><div><b>격자 원자료 (Data in Brief) <em class="fmt">NetCDF</em></b><span>Hong et al. (2026) <i>Data in Brief</i> 67, 112868 자료 · 2019·2020년 분기 평균 9 km 격자 · 사후 농도(51개 연직층), 부문별 배출량, 해양·생태계 플럭스, 불확실성 · 파일마다 NetCDF 묶음(tar.gz) · CC BY 4.0 · <b class="free">신청 없이 바로 받을 수 있습니다</b></span></div>
+      <div class="dl-row"><div><b>격자 원자료 (Data in Brief) <em class="fmt">NetCDF</em></b><span>Hong et al. (2026) <i>Data in Brief</i> 67, 112868 자료 · 2019·2020년 분기 평균 9 km 격자 · 사후 농도(51개 연직층), 부문별 배출량, 해양·생태계 플럭스, 불확실성 · 파일마다 NetCDF 묶음(tar.gz) · CC BY 4.0 · <b class="free">신청 없이 바로 받을 수 있습니다.</b> 관련 <a href="index.html#refs">데이터·방법</a>에 있는 논문을 인용해 주시기 바랍니다.</span></div>
         <div class="dl-btns"><a class="btn-sm" href="https://zenodo.org/records/19720880/files/emissions.tar.gz?download=1">배출량 · 8.3 MB</a><a class="btn-sm" href="https://zenodo.org/records/19720880/files/concentration.tar.gz?download=1">농도 · 21 MB</a><a class="btn-sm" href="https://zenodo.org/records/19720880/files/uncertainty.tar.gz?download=1">불확실성 · 21 MB</a><a class="btn-sm" href="https://doi.org/10.5281/zenodo.19720880" target="_blank" rel="noopener">Zenodo 자료 페이지</a></div></div>
     </div>
     <div class="card dl-gate" id="dlGate" hidden>
@@ -603,7 +608,7 @@ table.map-t thead th{font-size:12px;color:var(--text-secondary);font-weight:600}
         <li>자료동화 기반 대기 역추적 결과는 불확실성 내포</li>
       </ul>
     </div>
-    <div class="card refs">
+    <div class="card refs" id="refs">
       <div class="refs-head"><span class="tag">참고문헌</span><span>역산 체계와 데이터의 출처 논문 · 데이터 인용 시 함께 표기</span></div>
       <ol>
         <li>
@@ -616,7 +621,7 @@ table.map-t thead th{font-size:12px;color:var(--text-secondary);font-weight:600}
           <span class="role">공개 데이터</span>
           Hong, J., C. Shim, B. Koo, D. Kwon, E. Saikawa, and A. Avramov (2026)
           <a href="https://www.sciencedirect.com/science/article/pii/S2352340926004208" target="_blank" rel="noopener">Datasets for top-down estimates of sectoral CO<sub>2</sub> and CH<sub>4</sub> emissions, terrestrial and ocean carbon exchange, and atmospheric concentrations over the Korean Peninsula</a>,
-          <i>Data in Brief</i>, 67, 112868.
+          <i>Data in Brief</i>, 67, 112868, <a href="https://doi.org/10.1016/j.dib.2026.112868" target="_blank" rel="noopener">https://doi.org/10.1016/j.dib.2026.112868</a>.
         </li>
       </ol>
     </div>
@@ -668,7 +673,7 @@ table.map-t thead th{font-size:12px;color:var(--text-secondary);font-weight:600}
         <ul style="margin-top:12px">
           <li>공유 링크: 지역·기체·연도를 고르면 주소창 주소에 선택이 담김(그대로 복사해 공유)</li>
           <li>1인당 배출량: 행정안전부 주민등록인구(각 해 12월 말, 시도·시군구) 사용 · GRDP당 배출량: 시도는 국가데이터처 「지역소득」 지역내총생산(명목, 2020년 기준년, 2017년부터), 시군구는 KOSIS e-지방지표 「GRDP(시군구)」(각 시도 작성, 당해년가격) 사용 · 일반구(예: 수원시 장안구)는 GRDP가 시 단위로만 있어 같은 시의 구를 합쳐 계산 · 시군구 GRDP는 광주·전남 자료가 없고 2015–2019년은 서울·부산·인천·경기·강원·충북·전북만 있음 · 2025년은 가장 최근 해 값 사용</li>
-          <li>데이터 내려받기: <a href="#download">데이터 내려받기</a> 구역(시도·시군구·분기·부문별 CSV, 격자 원자료 링크) 또는 시도 비교 표의 "CSV 내려받기" 버튼</li>
+          <li>데이터 내려받기: <a href="index.html?page=download">데이터 내려받기</a> 페이지(시도·시군구·분기·부문별 CSV, 격자 원자료 링크) 또는 시도 비교 표의 "CSV 내려받기" 버튼</li>
         </ul>
       </div>
       <div>
@@ -992,10 +997,10 @@ function drawMapBar(){
     if(v==='grid'){ if(!(st.gas==='co2'||st.gas==='ch4')){ st.gas='co2'; } if(!GRIDY.includes(String(st.year))) st.year='2020'; st.metric='emis'; }
     if(v==='grid') GRID.fail=false; st.view=v; render();
   });
-  $('#segView').hidden=inProv();   // 시도·시군구 화면에서는 '9 km 격자' 전환 버튼을 숨김
+  $('#segView').hidden=inProv()||st.gas==='n2o';   // 시도·시군구 화면과 N₂O(격자 자료 없음)에서는 '9 km 격자' 전환 버튼을 숨김
   const sb=$('#segBase'); sb.hidden=!gridOn();
   if(gridOn()) seg(sb,gBaseOpts(),st.base,v=>{st.base=v; if(GRID.map) gBase();});
-  const n=$('#gridNote'); n.hidden=inProv()||!((st.view==='grid'&&!gridOK())||GRID.fail);
+  const n=$('#gridNote'); n.hidden=inProv()||st.gas==='n2o'||!((st.view==='grid'&&!gridOK())||GRID.fail);
   n.textContent=GRID.fail?'9 km 격자 자료(data/grid9km_2019·2020.json)를 불러오지 못해 '+(inProv()?'시군구별':'시도별')+' 지도로 보여 줍니다.'
     :'9 km 격자는 2019·2020년 CO₂·CH₄ 배출량만 있어 이 조건에서는 '+(inProv()?'시군구별':'시도별')+' 지도로 보여 줍니다.';
 }
@@ -1469,6 +1474,7 @@ function downloadCsv(){
 }
 $('#btnCsv').onclick=()=>dlGuard(()=>{ downloadCsv(); dlLog('시도 비교 표 CSV ('+st.gas+')'); })();   // dlGuard는 아래 내려받기 신청 코드에서 정의
 
+const PAGE=document.documentElement.dataset.page||'main';   // 'download' = 내려받기 페이지
 /* ───────── 내려받기 이용 신청(이메일 인증) ─────────
    이름·소속기관명·이메일·사용 목적을 받아 서버(Google Apps Script, scripts/download_gate_apps_script.gs)가 4자리 인증번호를 메일로 보내고,
    인증번호가 맞으면 내려받기 목록을 보여 줌. 신청 기록은 Apps Script와 연결한 구글 시트에 쌓임.
@@ -1535,7 +1541,7 @@ $('#dlReset').onclick=()=>{ dlStore.clear(); dlPass=null; $('#dlForm').reset(); 
 dlPass=dlStore.get(); if(!DL_API) console.warn('내려받기 이용 신청: DL_API(인증 서버 주소)가 비어 있어 인증번호를 보낼 수 없습니다.');
 dlShow();
 /* 다른 곳의 내려받기 버튼(시도 비교 표 CSV)도 인증 뒤에만 */
-const dlGuard=fn=>()=>{ if(dlOpen()) return fn(); location.hash='#download'; $('#download').scrollIntoView({behavior:'smooth'}); dlMsg('표를 내려받으려면 먼저 자료 이용 신청을 해 주세요.','err'); };
+const dlGuard=fn=>()=>{ if(dlOpen()) return fn(); if(PAGE!=='download'){ location.href='index.html?page=download'; return; } location.hash='#download'; $('#download').scrollIntoView({behavior:'smooth'}); dlMsg('표를 내려받으려면 먼저 자료 이용 신청을 해 주세요.','err'); };
 
 /* ───────── 데이터 내려받기 ───────── */
 const IPCC={ENE:'1.A.1.a',REF:'1.A.1.b–c',IND:'1.A.2',AIR:'1.A.3.a',TRO:'1.A.3.b',TNR:'1.A.3.c·e',SHI:'1.A.3.d',RCO:'1.A.4',PRO:'1.B',
@@ -1658,6 +1664,7 @@ document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=async()=>{
 
 /* ───────── 주소에 선택 상태 담기(공유 링크) ───────── */
 function syncURL(){
+  if(document.documentElement.dataset.page==='download') return;   // 내려받기 페이지 주소는 그대로
   try{
     const u=new URL(location.href), q=u.searchParams;
     q.set('gas',st.gas); q.set('year',st.year);
@@ -1705,9 +1712,15 @@ function render(){
 }
 // 상단 메뉴: 보고 있는 구역 표시
 const links=[...document.querySelectorAll('nav.main a')];
+if(PAGE==='download'){
+  // 내려받기 페이지: 메뉴의 #구역 링크는 대시보드로, '내려받기'를 현재 메뉴로 표시. 대시보드는 그리지 않음
+  links.forEach(a=>{ const h=a.getAttribute('href'); if(h.startsWith('#')) a.setAttribute('href','index.html'+h); a.classList.toggle('active',h.includes('page=download')); });
+}else{
+if(location.hash==='#download'){ location.replace('index.html?page=download'); }   // 예전 주소(index.html#download)로 온 경우
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));}),{rootMargin:'-45% 0px -50% 0px'}).observe($('#dashboard'));
-['#compare','#download','#about'].forEach(id=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')===id));}),{rootMargin:'-45% 0px -50% 0px'}).observe($(id)));
+['#compare','#about'].forEach(id=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')===id));}),{rootMargin:'-45% 0px -50% 0px'}).observe($(id)));
 initFromURL().then(()=>{ if(/^#[a-z]+$/.test(location.hash)){ const t=document.querySelector(location.hash); if(t) requestAnimationFrame(()=>t.scrollIntoView()); } });   // 다른 페이지에서 #구역 링크로 온 경우: 화면을 그린 뒤 그 구역으로
+}
 })();
 </script>
 </body>
