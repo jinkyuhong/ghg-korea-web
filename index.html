@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>온실가스 포털: 지자체별 온실가스 배출량 및 농도</title>
-<script>/* 내려받기 페이지(index.html?page=download): 대시보드 대신 내려받기만 보여 줌 */
-if(new URLSearchParams(location.search).get('page')==='download'){document.documentElement.dataset.page='download';document.title='데이터 내려받기 · 온실가스 포털';}</script>
+<script>/* 예전 내려받기 주소(?page=download, #download)로 오면 download.html 로 */
+if(new URLSearchParams(location.search).get('page')==='download'||location.hash==='#download') location.replace('download.html');</script>
 <meta name="color-scheme" content="light">
 <meta name="description" content="WRF-Chem/DART 대기 역산으로 추정한 시도별 CO₂·CH₄ 농도, 배출량, 생태계 흡수량">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
@@ -94,9 +94,6 @@ select:focus{outline:none;border-color:var(--color-primary-500);box-shadow:0 0 0
 .grid-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
 .stack{display:flex;flex-direction:column;gap:16px;min-width:0}
 section{scroll-margin-top:80px} #refs{scroll-margin-top:90px}
-/* 내려받기는 별도 페이지(?page=download)로만 보임 */
-html[data-page="download"] #dashboard,html[data-page="download"] #compare,html[data-page="download"] #about{display:none}
-html:not([data-page="download"]) #download{display:none}
 h2.sec{font-size:20px;font-weight:600;line-height:1.4;margin:40px 0 4px}
 p.secdesc{color:var(--text-secondary);margin-bottom:16px}
 
@@ -385,6 +382,14 @@ table.dict td,table.dict th{text-align:left;font-size:13px;padding:8px 10px;whit
 table.dict td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;white-space:nowrap}
 #dlMsg{font-size:13px;color:var(--text-secondary);margin-top:8px;min-height:20px}
 @media (max-width:980px){.dl-grid{grid-template-columns:minmax(0,1fr)}}
+.dl-terms{margin-bottom:16px} .dl-terms h3{font-size:17px;font-weight:700;margin:0 0 6px}
+.dl-terms .lead{font-size:13.5px;line-height:1.7;color:var(--text-secondary);margin:0 0 12px}
+.dl-terms .tblwrap{overflow-x:auto} .dl-terms{word-break:keep-all;overflow-wrap:anywhere} #dlTerms{scroll-margin-top:90px}
+.dl-terms h4{font-size:14px;font-weight:700;margin:16px 0 6px;color:var(--text-primary)}
+.dl-terms ul{margin:0;padding-left:20px;font-size:13.5px;line-height:1.75;color:var(--text-secondary)}
+.dl-use{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.65} .dl-use th,.dl-use td{white-space:normal;text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--border-subtle)} .dl-use th{font-weight:600;background:var(--bg-subtle);color:var(--text-primary)} .dl-use td:first-child{white-space:nowrap;font-weight:600;color:var(--text-primary)}
+@media (max-width:640px){.dl-use td:first-child{white-space:normal;min-width:84px}}
+.dl-terms ol{margin:0;padding-left:20px;font-size:13.5px;line-height:1.75;color:var(--text-secondary)} .dl-terms li{margin:4px 0} .dl-terms li b{color:var(--text-primary)}
 .dl-free{margin-bottom:16px} .dl-free .dl-row{padding:0;border:0} .dl-row b.free{display:inline;font-size:inherit;color:#2E7D32}
 .dl-gate h3{font-size:17px;font-weight:700;margin:0 0 6px}
 .dl-gate .lead{font-size:13.5px;line-height:1.7;color:var(--text-secondary);margin:0 0 18px}
@@ -447,7 +452,7 @@ table.map-t thead th{font-size:12px;color:var(--text-secondary);font-weight:600}
       <a href="#about">데이터·방법</a>
       <a href="info.html">주요 정보</a>
       <a href="glossary.html">용어 풀이</a>
-      <a href="index.html?page=download">내려받기</a>
+      <a href="download.html">내려받기</a>
     </nav>
   </div>
   <div class="wrap brand-sub">지자체별 온실가스 배출량 및 농도 <em>(국제 공개 데이터 및 대기 역추적 기법에 기반한 추정 데이터)</em></div>
@@ -541,62 +546,6 @@ table.map-t thead th{font-size:12px;color:var(--text-secondary);font-weight:600}
     <div class="card flush"><div class="tablewrap"><table id="cmp"></table></div></div>
   </section>
 
-  <section id="download">
-    <h2 class="sec">데이터 내려받기</h2>
-    <p class="secdesc">화면에 보이는 값을 표(CSV, 엑셀에서 바로 열림)로 내려받거나, 격자 원자료(NetCDF)를 받을 수 있습니다 · 열 설명과 이용 안내는 데이터 설명서(PDF)에 있습니다</p>
-    <div class="card dl-free">
-      <div class="dl-row"><div><b>격자 원자료 (Data in Brief) <em class="fmt">NetCDF</em></b><span>Hong et al. (2026) <i>Data in Brief</i> 67, 112868 자료 · 2019·2020년 분기 평균 9 km 격자 · 사후 농도(51개 연직층), 부문별 배출량, 해양·생태계 플럭스, 불확실성 · 파일마다 NetCDF 묶음(tar.gz) · CC BY 4.0 · <b class="free">신청 없이 바로 받을 수 있습니다.</b> 관련 <a href="index.html#refs">데이터·방법</a>에 있는 논문을 인용해 주시기 바랍니다.</span></div>
-        <div class="dl-btns"><a class="btn-sm" href="https://zenodo.org/records/19720880/files/emissions.tar.gz?download=1">배출량 · 8.3 MB</a><a class="btn-sm" href="https://zenodo.org/records/19720880/files/concentration.tar.gz?download=1">농도 · 21 MB</a><a class="btn-sm" href="https://zenodo.org/records/19720880/files/uncertainty.tar.gz?download=1">불확실성 · 21 MB</a><a class="btn-sm" href="https://doi.org/10.5281/zenodo.19720880" target="_blank" rel="noopener">Zenodo 자료 페이지</a></div></div>
-    </div>
-    <div class="card dl-gate" id="dlGate" hidden>
-      <h3>자료 이용 신청</h3>
-      <p class="lead">아래 자료는 이용 신청 뒤에 받을 수 있습니다. 이용 신청은 자료가 어디에 쓰이는지 파악하기 위한 것입니다(대시보드에 보이는 값 자체는 공개 자료입니다). 이름, 소속기관명, 이메일 주소, 사용 목적을 입력하면 입력한 이메일로 <b>4자리 인증번호</b>를 보내 드립니다. 인증번호를 입력하면 내려받기 목록이 열리고, 이 브라우저에서는 30일 동안 다시 묻지 않습니다.</p>
-      <form id="dlForm" novalidate>
-        <div class="dl-fields">
-          <div class="dl-f"><label for="dlName">이름<i>*</i></label><input id="dlName" name="name" autocomplete="name" maxlength="50" required></div>
-          <div class="dl-f"><label for="dlOrg">소속기관명<i>*</i></label><input id="dlOrg" name="org" autocomplete="organization" maxlength="100" required></div>
-          <div class="dl-f"><label for="dlEmail">이메일 주소<i>*</i></label><input id="dlEmail" name="email" type="email" autocomplete="email" maxlength="120" required></div>
-          <div class="dl-f"><label for="dlPurpose">사용 목적<i>*</i></label><select id="dlPurpose" name="purpose" required><option value="">고르세요</option><option>연구</option><option>교육·강의</option><option>정책·행정</option><option>언론·보도</option><option>기업 업무</option><option>개인 관심</option><option>기타</option></select></div>
-          <div class="dl-f wide"><label for="dlDetail">사용 목적 설명</label><input id="dlDetail" name="detail" maxlength="300" placeholder="예: 지자체 온실가스 감축 계획 검토 자료로 활용"></div>
-          <div class="dl-hp" aria-hidden="true"><label for="dlWeb">웹사이트</label><input id="dlWeb" name="website" tabindex="-1" autocomplete="off"></div>
-        </div>
-        <div class="dl-consent">
-          <dl><dt>수집 항목</dt><dd>이름, 소속기관명, 이메일 주소, 사용 목적</dd>
-              <dt>이용 목적</dt><dd>인증번호 발송, 자료 이용 현황 파악과 연구 성과 보고</dd>
-              <dt>보유 기간</dt><dd>수집일로부터 2년(이후 파기)</dd></dl>
-          동의하지 않을 수 있으나, 동의하지 않으면 자료를 내려받을 수 없습니다.
-          <label style="margin-top:8px"><input type="checkbox" id="dlAgree"> 개인정보 수집·이용에 동의합니다 (필수)</label>
-        </div>
-        <div class="dl-actions"><button type="submit" class="btn-pri" id="dlSend">인증번호 받기</button></div>
-      </form>
-      <form id="dlCodeForm" novalidate hidden>
-        <p class="lead" id="dlSentTo" style="margin-bottom:12px"></p>
-        <div class="dl-code"><input id="dlCode" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]{4}" aria-label="인증번호 4자리"><button type="submit" class="btn-pri" id="dlVerify">확인</button></div>
-        <div class="dl-actions" style="margin-top:12px"><button type="button" class="linklike" id="dlResend" disabled>인증번호 다시 받기</button><button type="button" class="linklike" id="dlEdit">입력 내용 고치기</button></div>
-      </form>
-      <div id="dlGateMsg" role="status" aria-live="polite"></div>
-    </div>
-    <div class="card" id="dlBody">
-      <div class="dl-who" id="dlWho" hidden><span id="dlWhoTxt"></span><button type="button" class="linklike" id="dlReset">다른 이름으로 신청</button></div>
-      <div class="dl-list">
-        <div class="dl-row"><div><b>데이터 설명서 <em class="fmt">PDF</em></b><span>파일 구성, CSV 열 이름과 단위, 이용 안내(활용 범위·출처 표기), 인용 문구</span></div>
-          <div class="dl-btns"><button type="button" class="btn-sm" data-gfile="guide">내려받기</button></div></div>
-        <div class="dl-row"><div><b>시도별 연간 값 <em class="fmt">CSV</em></b><span>17개 시도와 전국 · CO₂·CH₄·N₂O · 2015–2020년(2025년 잠정 포함) · 배출량, CO₂ 환산 배출량, 생태계 흡수량, 순배출량, 지표 농도, 불확실성, 인구·GRDP와 1인당·GRDP당 배출량</span></div>
-          <div class="dl-btns"><button type="button" class="btn-sm" data-dl="sido_a">내려받기</button></div></div>
-        <div class="dl-row"><div><b>시도별 분기 값 <em class="fmt">CSV</em></b><span>위와 같은 항목의 1–4분기 값 · 배출·흡수량은 분기 평균을 1년 값으로 환산한 비율(t/yr)</span></div>
-          <div class="dl-btns"><button type="button" class="btn-sm" data-dl="sido_q">내려받기</button></div></div>
-        <div class="dl-row"><div><b>시군구별 연간 값 <em class="fmt">CSV</em></b><span>시군구 전체 · CO₂·CH₄·N₂O · 배출량, 생태계 흡수량, 순배출량, 지표 농도, 인구·GRDP와 1인당·GRDP당 배출량 · 9 km 격자보다 작은 시군구 값은 참고용</span></div>
-          <div class="dl-btns"><button type="button" class="btn-sm" data-dl="sgg_a">내려받기</button></div></div>
-        <div class="dl-row"><div><b>시도별 부문 배출량 <em class="fmt">CSV</em></b><span>CO₂·CH₄ 2019·2020년(역산 사후 추정), N₂O 2015–2020년(EDGAR) · 부문 코드·부문명·IPCC 2006 대응 코드·비중</span></div>
-          <div class="dl-btns"><button type="button" class="btn-sm" data-dl="sector">내려받기</button></div></div>
-        <div class="dl-row"><div><b>화면용 원본 파일 <em class="fmt">JSON</em> <em class="fmt">GeoJSON</em></b><span>대시보드가 읽는 시도 데이터와 경계(2018년 행정구역) · 프로그램에서 직접 쓰는 경우</span></div>
-          <div class="dl-btns"><a class="btn-sm" href="data/sido_data.json" download>sido_data.json</a><a class="btn-sm" href="data/sido.geojson" download>sido.geojson</a></div></div>
-        <div class="dl-row"><div><b>9 km 격자 배출량 <em class="fmt">JSON</em></b><span>대시보드 '9 km 격자' 지도가 읽는 파일 · 2019·2020년 하향식(자료동화 후) CO₂·CH₄ 분기 배출량(t/yr, 격자당) · 한국 육지와 겹치는 격자 약 1,500칸, 꼭짓점 경위도·소속 시도/시군구 포함</span></div>
-          <div class="dl-btns"><a class="btn-sm" href="data/grid9km_2019.json" download>grid9km_2019.json</a><a class="btn-sm" href="data/grid9km_2020.json" download>grid9km_2020.json</a></div></div>
-      </div>
-      <div id="dlMsg" role="status" aria-live="polite"></div>
-    </div>
-  </section>
 
   <section id="about">
     <h2 class="sec">데이터·방법</h2>
@@ -673,7 +622,7 @@ table.map-t thead th{font-size:12px;color:var(--text-secondary);font-weight:600}
         <ul style="margin-top:12px">
           <li>공유 링크: 지역·기체·연도를 고르면 주소창 주소에 선택이 담김(그대로 복사해 공유)</li>
           <li>1인당 배출량: 행정안전부 주민등록인구(각 해 12월 말, 시도·시군구) 사용 · GRDP당 배출량: 시도는 국가데이터처 「지역소득」 지역내총생산(명목, 2020년 기준년, 2017년부터), 시군구는 KOSIS e-지방지표 「GRDP(시군구)」(각 시도 작성, 당해년가격) 사용 · 일반구(예: 수원시 장안구)는 GRDP가 시 단위로만 있어 같은 시의 구를 합쳐 계산 · 시군구 GRDP는 광주·전남 자료가 없고 2015–2019년은 서울·부산·인천·경기·강원·충북·전북만 있음 · 2025년은 가장 최근 해 값 사용</li>
-          <li>데이터 내려받기: <a href="index.html?page=download">데이터 내려받기</a> 페이지(시도·시군구·분기·부문별 CSV, 격자 원자료 링크) 또는 시도 비교 표의 "CSV 내려받기" 버튼</li>
+          <li>데이터 내려받기: <a href="download.html">데이터 내려받기</a> 페이지(시도·시군구·분기·부문별 CSV, 격자 원자료 링크) 또는 시도 비교 표의 "CSV 내려받기" 버튼</li>
         </ul>
       </div>
       <div>
@@ -1472,199 +1421,19 @@ function downloadCsv(){
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
   a.download=`ghg_portal_${g}_${inProv()?D0.sido[st.prov].code:'sido'}.csv`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
-$('#btnCsv').onclick=()=>dlGuard(()=>{ downloadCsv(); dlLog('시도 비교 표 CSV ('+st.gas+')'); })();   // dlGuard는 아래 내려받기 신청 코드에서 정의
+$('#btnCsv').onclick=()=>dlGuard(()=>{ downloadCsv(); dlLog('시도 비교 표 CSV ('+st.gas+')'); })();   // dlGuard는 아래에서 정의
 
-const PAGE=document.documentElement.dataset.page||'main';   // 'download' = 내려받기 페이지
-/* ───────── 내려받기 이용 신청(이메일 인증) ─────────
-   이름·소속기관명·이메일·사용 목적을 받아 서버(Google Apps Script, scripts/download_gate_apps_script.gs)가 4자리 인증번호를 메일로 보내고,
-   인증번호가 맞으면 내려받기 목록을 보여 줌. 신청 기록은 Apps Script와 연결한 구글 시트에 쌓임.
-   DL_API가 비어 있으면(서버 설정 전) 인증번호를 보낼 수 없으므로 목록도 열리지 않음(Data in Brief NetCDF만 바로 받기).
-   ※ 정적 사이트라 data/ 파일은 주소를 알면 직접 받을 수 있음 — 이 절차는 이용자 파악용 */
-const DL_API='https://script.google.com/macros/s/AKfycbxLmJxqNKAPs3SZlxsEBVsQTAr688fFc8jXszuZkbLVfrqmjqo8KlqrEeSASMLENQBf/exec';   // Apps Script 웹 앱 주소(https://script.google.com/macros/s/…/exec)를 넣으세요
-const DLK='ghgDlPass', DL_DAYS=30;
-const dlStore={get(){try{const v=JSON.parse(localStorage.getItem(DLK)||'null'); return v&&v.token&&v.until>Date.now()?v:null;}catch(e){return null;}},
-  set(v){try{localStorage.setItem(DLK,JSON.stringify(v));}catch(e){}}, clear(){try{localStorage.removeItem(DLK);}catch(e){}}};
-let dlPass=null, dlReq=null, dlTimer=null;
-const dlOpen=()=>!!dlPass;
-function dlShow(){
-  const open=dlOpen(); $('#dlGate').hidden=open; $('#dlBody').hidden=!open;
-  $('#dlWho').hidden=!dlPass; if(dlPass) $('#dlWhoTxt').textContent=`${dlPass.name}(${dlPass.email})님 인증 완료 · ${new Date(dlPass.until).toLocaleDateString('ko-KR')}까지 유효`;
-}
-function dlMsg(t,kind){ const m=$('#dlGateMsg'); m.textContent=t||''; m.className=kind||''; }
-async function dlCall(body){
-  const r=await fetch(DL_API,{method:'POST',body:JSON.stringify(body)});   // text/plain 본문 → 사전 요청 없이 Apps Script로 전송
-  if(!r.ok) throw new Error('HTTP '+r.status); return r.json();
-}
-function dlCooldown(sec){
-  const b=$('#dlResend'); clearInterval(dlTimer); let t=sec; b.disabled=true; b.textContent=`인증번호 다시 받기 (${t}초)`;
-  dlTimer=setInterval(()=>{ if(--t<=0){ clearInterval(dlTimer); b.disabled=false; b.textContent='인증번호 다시 받기'; } else b.textContent=`인증번호 다시 받기 (${t}초)`; },1000);
-}
-function dlFields(){
-  const f={name:$('#dlName').value.trim(),org:$('#dlOrg').value.trim(),email:$('#dlEmail').value.trim(),purpose:$('#dlPurpose').value,detail:$('#dlDetail').value.trim(),website:$('#dlWeb').value};
-  const bad=[]; const mark=(id,ok)=>{ $(id).setAttribute('aria-invalid',ok?'false':'true'); if(!ok) bad.push(id); };
-  mark('#dlName',f.name.length>=2); mark('#dlOrg',f.org.length>=2); mark('#dlEmail',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email)); mark('#dlPurpose',!!f.purpose);
-  return {f,bad};
-}
-async function dlSend(resend){
-  const {f,bad}=resend?{f:dlReq.f,bad:[]}:dlFields();
-  if(bad.length){ dlMsg('표시한 칸을 확인해 주세요. 이름·소속기관명은 2자 이상, 이메일은 올바른 주소여야 합니다.','err'); $(bad[0]).focus(); return; }
-  if(!$('#dlAgree').checked){ dlMsg('개인정보 수집·이용에 동의해야 인증번호를 보낼 수 있습니다.','err'); return; }
-  if(!DL_API){ dlMsg('인증 서버를 준비하고 있어 지금은 인증번호를 보낼 수 없습니다. 자료가 필요하면 jhong@yonsei.ac.kr로 문의해 주세요.','err'); return; }
-  const btn=resend?$('#dlResend'):$('#dlSend'); btn.disabled=true; dlMsg('인증번호를 보내는 중입니다…');
-  try{
-    const r=await dlCall({action:'send',...f});
-    if(!r.ok){ dlMsg(r.msg||'인증번호를 보내지 못했습니다. 잠시 뒤 다시 시도해 주세요.','err'); btn.disabled=false; return; }
-    dlReq={id:r.id,f}; $('#dlForm').hidden=true; $('#dlCodeForm').hidden=false;
-    $('#dlSentTo').innerHTML=`<b></b>로 인증번호 4자리를 보냈습니다. ${Math.round((r.ttl||600)/60)}분 안에 입력해 주세요. 메일이 보이지 않으면 스팸함도 확인해 주세요.`; $('#dlSentTo b').textContent=f.email;
-    $('#dlCode').value=''; $('#dlCode').focus(); dlMsg(resend?'인증번호를 다시 보냈습니다.':'', resend?'ok':''); dlCooldown(60);
-  }catch(e){ console.error(e); dlMsg('인증 서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.','err'); btn.disabled=false; }
-  if(!resend) $('#dlSend').disabled=false;
-}
-async function dlVerify(){
-  const c=$('#dlCode').value.trim();
-  if(!/^\d{4}$/.test(c)){ dlMsg('메일로 받은 숫자 4자리를 입력해 주세요.','err'); $('#dlCode').focus(); return; }
-  $('#dlVerify').disabled=true; dlMsg('확인하는 중입니다…');
-  try{
-    const r=await dlCall({action:'verify',id:dlReq.id,code:c});
-    if(r.ok){ dlPass={name:dlReq.f.name,email:dlReq.f.email,token:r.token,until:r.until||Date.now()+DL_DAYS*864e5}; dlStore.set(dlPass); dlMsg(''); clearInterval(dlTimer); dlShow();
-      $('#dlBody').scrollIntoView({behavior:'smooth',block:'start'}); }
-    else{ dlMsg(r.msg||'인증번호가 맞지 않습니다.','err'); if(r.expired){ $('#dlCodeForm').hidden=true; $('#dlForm').hidden=false; } }
-  }catch(e){ console.error(e); dlMsg('인증 서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.','err'); }
-  $('#dlVerify').disabled=false;
-}
-$('#dlForm').onsubmit=e=>{e.preventDefault(); dlSend(false);};
-$('#dlCodeForm').onsubmit=e=>{e.preventDefault(); dlVerify();};
-$('#dlCode').oninput=e=>{ e.target.value=e.target.value.replace(/\D/g,'').slice(0,4); };
-$('#dlResend').onclick=()=>dlSend(true);
-$('#dlEdit').onclick=()=>{ $('#dlCodeForm').hidden=true; $('#dlForm').hidden=false; dlMsg(''); clearInterval(dlTimer); };
-$('#dlReset').onclick=()=>{ dlStore.clear(); dlPass=null; $('#dlForm').reset(); $('#dlCodeForm').hidden=true; $('#dlForm').hidden=false; dlShow(); $('#dlName').focus(); };
-dlPass=dlStore.get(); if(!DL_API) console.warn('내려받기 이용 신청: DL_API(인증 서버 주소)가 비어 있어 인증번호를 보낼 수 없습니다.');
-dlShow();
-/* 다른 곳의 내려받기 버튼(시도 비교 표 CSV)도 인증 뒤에만 */
-const dlGuard=fn=>()=>{ if(dlOpen()) return fn(); if(PAGE!=='download'){ location.href='index.html?page=download'; return; } location.hash='#download'; $('#download').scrollIntoView({behavior:'smooth'}); dlMsg('표를 내려받으려면 먼저 자료 이용 신청을 해 주세요.','err'); };
-
-/* ───────── 데이터 내려받기 ───────── */
-const IPCC={ENE:'1.A.1.a',REF:'1.A.1.b–c',IND:'1.A.2',AIR:'1.A.3.a',TRO:'1.A.3.b',TNR:'1.A.3.c·e',SHI:'1.A.3.d',RCO:'1.A.4',PRO:'1.B',
-  NMM:'2.A',CHE:'2.B',IRO:'2.C',NFE:'2.C',NEU:'2.D',PRU:'2.D–2.G',ENF:'3.A',MNM:'3.B',AGS:'3.C·3.D',N2O:'3.D(간접)',AWB:'3.F',IDE:'5.B(간접)',
-  SWD:'4.C',INC:'4.C',LDF:'4.A',WWT:'4.D'};
-const GSYM={co2:'CO2',ch4:'CH4',n2o:'N2O'};
-const csvEsc=v=>{if(v==null||v==='')return ''; const t=String(v); return /[",\n]/.test(t)?`"${t.replace(/"/g,'""')}"`:t;};
-const rnd=(x,d=3)=>(x==null||!isFinite(x))?'':Math.round(x*10**d)/10**d;
-const hasDs=(ds,g,k,y)=>!!(ds.quarterly[y]&&ds.quarterly[y][g]&&ds.quarterly[y][g][k]);
-const GASES=()=>['co2','ch4'].concat(HAS_N2O?['n2o']:[]);
-const SRC_NOTE=['출처: 온실가스 포털(연세대학교 미기상학 연구실) https://jinkyuhong.github.io/ghg-korea-web/ · 국가 공식 통계 아님',
-  'CO2·CH4: WRF-Chem/DART 대기 역산 사후 추정(Kwon et al., 2026, GMD 19, 7325–7347; Hong et al., 2026, Data in Brief 67, 112868) · N2O: EDGAR 인벤토리',
-  '단위: 배출·흡수량 t/yr(분기 값은 분기 평균의 연환산율), CO2eq는 GWP100 AR5(CH4 28, N2O 265), 농도 CO2 ppm·CH4 ppb, 불확실성 %(앙상블 표준편차/값)',
-  '인구: 행정안전부 주민등록인구(12월 말) · 지역내총생산(명목): 시도 = 국가데이터처 「지역소득」(2020년 기준년), 시군구 = KOSIS e-지방지표 GRDP(시군구)(일반구는 시 전체 값)',
-  `내려받은 날짜: ${new Date().toISOString().slice(0,10)}`];
-function saveCsv(name,rows){
-  const txt='﻿'+rows.map(r=>r.map(csvEsc).join(',')).join('\n')+'\n'+SRC_NOTE.map(n=>'# '+n).join('\n')+'\n';
-  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}));
-  a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),3000);
-}
-const VCOLS=['emis_t_yr','emis_tCO2eq_yr','nee_tCO2_yr','gee_tCO2_yr','res_tCO2_yr','net_tCO2_yr','conc','emis_unc_pct','conc_unc_pct'];
-function valueCells(ds,g,y,p,i){
-  const v=k=>hasDs(ds,g,k,y)?val(g,k,y,p,i,ds):null;
-  const e=v('emis'), nee=g==='co2'?v('nee'):null;
-  const sd=k=>{const s=v(k+'_sd'), b=v(k); return (s==null||!b)?null:s/Math.abs(b)*100;};
-  return [rnd(e,1), rnd(e==null?null:e*(g==='co2'?1:g==='ch4'?GWP:GWP_N2O),1), rnd(nee,1), rnd(g==='co2'?v('gee'):null,1), rnd(g==='co2'?v('res'):null,1),
-          rnd(nee==null||e==null?null:e+nee,1), rnd(v('conc'),g==='co2'?2:1), rnd(sd('emis'),2), rnd(sd('conc'),3)];
-}
-function regionRows(ds,regs,periods){      // regs: [[시도, 시군구, 코드, i]]
-  const out=[];
-  regs.forEach(([sd,sg,code,i])=>GASES().forEach(g=>ALLY.forEach(y=>{
-    if(!hasDs(ds,g,'emis',y)) return;
-    periods.forEach(p=>{
-      if(p!=='a'&&isInv(g)) return;                       // N2O는 연 단위만
-      out.push([sd,sg,code,GSYM[g],y,p==='a'?'연평균':`${p+1}분기`,XYEARS.includes(y)?'잠정':(isInv(g)?'EDGAR':''),...valueCells(ds,g,y,p,i)]);
-    });
-  })));
-  return out;
-}
-const HEAD=['sido','sigungu','code','gas','year','period','note',...VCOLS];
-const SOC_HEAD=['pop_year','population','grdp_year','grdp_bil_krw','emis_per_capita_tCO2eq','emis_per_grdp_tCO2eq_per_100mil_krw'];
-const sidoRegs=()=>[...D0.sido.map((u,i)=>[u.name,'',u.code,i]),['전국','','00',-1]];
-async function loadSub(p){
-  if(subCache[p]) return subCache[p].d;
-  const code=D0.sido[p].code;
-  const [d,g]=await Promise.all(['json','geojson'].map(x=>fetch(`data/sigungu/${code}.${x}?v=20261203a`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(code);return r.json()})));
-  subCache[p]={d:prepSub(d,p),g}; return subCache[p].d;
-}
-const DL={
-  sido_a:async()=>{
-    const codes=D0.sido.map(u=>u.code), sum=a=>a.reduce((x,v)=>x+v,0);
-    const rows=regionRows(D0,sidoRegs(),['a']).map(r=>{        // 인구·GRDP와 1인당·GRDP당 배출량 열 추가
-      const y=String(r[4]), py=popYear(y), gy=sidoGdpYear(y), i=codes.indexOf(r[2]), eq=+r[8];
-      if(r[8]==='') return [...r,'','','','','',''];
-      const pop=py?(i<0?sum(POP.sido[py]):POP.sido[py][i]):null, grdp=gy?(i<0?sum(SOCIO.grdp_bil_krw[gy]):SOCIO.grdp_bil_krw[gy][i]):null;
-      return [...r,py||'',pop??'',gy||'',grdp??'',pop?rnd(eq/pop,3):'',grdp?rnd(eq/(grdp*10),3):''];
-    });
-    saveCsv('ghg_portal_sido_annual.csv',[[...HEAD,...SOC_HEAD],...rows]);
-  },
-  sido_q:async()=>saveCsv('ghg_portal_sido_quarterly.csv',[HEAD,...regionRows(D0,sidoRegs(),[0,1,2,3])]),
-  sgg_a:async()=>{
-    const rows=[[...HEAD,...SOC_HEAD]];
-    for(let p=0;p<D0.sido.length;p++){
-      const u=D0.sido[p];
-      if(!canSplit(p)){ rows.push(...regionRows(D0,[[u.name,u.name,u.code,p]],['a']).map(r=>{const py=popYear(r[4]),pop=py?POP.sido[py][p]:null; return [...r,py||'',pop??'','','',pop&&r[8]!==''?rnd(+r[8]/pop,3):'',''];})); continue; }
-      $('#dlMsg').textContent=`시군구 데이터 불러오는 중… (${p+1}/${D0.sido.length}) ${u.name}`;
-      const ds=await loadSub(p);
-      rows.push(...regionRows(ds,ds.sido.map((v,i)=>[u.name,v.name,v.code,i]),['a']).map(r=>{   // 인구·GRDP 열(일반구 GRDP는 시 전체 값)
-        const y=String(r[4]), py=popYear(y), gy=sggGdpYear(y), i=ds.sido.findIndex(v=>v.code===r[2]), eq=+r[8];
-        if(r[8]==='') return [...r,'','','','','',''];
-        const pop=py&&POP.sigungu[py][u.code]?POP.sigungu[py][u.code][i]:null, d=gy&&SGRDP.data[gy][u.code];
-        let grdp=null, pg='';
-        if(d&&d.v[i]!=null){
-          grdp=d.v[i]; const g=r[3].toLowerCase(), mem=d.g.map((x,k)=>x===d.g[i]?k:-1).filter(k=>k>=0);
-          const eqg=mem.reduce((acc,k)=>acc+val(g,'emis',y,'a',k,ds)*GWPOF(g),0);       // 같은 시의 일반구는 합쳐서 계산
-          pg=rnd(eqg/(grdp*10),3);
-        }
-        return [...r,py||'',pop??'',grdp!=null?gy:'',grdp??'',pop?rnd(eq/pop,3):'',pg];
-      }));
-    }
-    saveCsv('ghg_portal_sigungu_annual.csv',rows);
-  },
-  sector:async()=>{
-    const rows=[['sido','code','gas','year','sector_code','sector_name','ipcc2006','emis_t_yr','emis_tCO2eq_yr','share_pct','note']];
-    GASES().forEach(g=>ALLY.forEach(y=>{
-      if(!hasDs(D0,g,'sec',y)) return;
-      [...D0.sido.map((u,i)=>[u.name,u.code,i]),['전국','00',-1]].forEach(([nm,code,i])=>{
-        const sc=sectors(g,y,'a',i,D0), tot=Object.values(sc).reduce((a,b)=>a+b,0), f=g==='co2'?1:g==='ch4'?GWP:GWP_N2O;
-        Object.entries(sc).sort((a,b)=>b[1]-a[1]).forEach(([k,v])=>rows.push([nm,code,GSYM[g],y,k,secLab(k,g),IPCC[k]||'',rnd(v,1),rnd(v*f,1),rnd(tot?v/tot*100:null,2),isInv(g)?'EDGAR':'역산 사후']));
-      });
-    }));
-    saveCsv('ghg_portal_sido_sectors.csv',rows);
-  }
-};
-/* 내려받기 기록(인증 서버의 '내려받기 기록' 탭) — 실패해도 내려받기에는 영향 없음 */
-const dlLog=what=>{ if(DL_API&&dlPass) dlCall({action:'log',token:dlPass.token,file:what}).catch(()=>{}); };
-/* GitHub에 올리지 않는 파일(구글 드라이브 비공개 폴더): 인증 서버가 이용 표를 확인한 뒤 보내 줌 */
-document.querySelectorAll('[data-gfile]').forEach(b=>b.onclick=async()=>{
-  if(!dlPass) return dlGuard(()=>{})();
-  const lab=b.textContent; b.disabled=true; b.textContent='준비 중…';
-  try{
-    const r=await dlCall({action:'file',token:dlPass.token,file:b.dataset.gfile});
-    if(!r.ok){ if(r.expired){ dlStore.clear(); dlPass=null; dlShow(); dlMsg(r.msg||'인증이 만료되었습니다. 이용 신청을 다시 해 주세요.','err'); $('#download').scrollIntoView({behavior:'smooth'}); }
-      else $('#dlMsg').textContent=r.msg||'파일을 받지 못했습니다.'; return; }
-    const bin=atob(r.data), u8=new Uint8Array(bin.length); for(let k=0;k<bin.length;k++) u8[k]=bin.charCodeAt(k);
-    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([u8],{type:r.mime||'application/octet-stream'})); a.download=r.name||b.dataset.gfile;
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-    $('#dlMsg').textContent='내려받기를 시작했습니다.';
-  }catch(e){ console.error(e); $('#dlMsg').textContent='파일을 받지 못했습니다. 잠시 후 다시 시도해 주세요.'; }
-  finally{ b.disabled=false; b.textContent=lab; }
-});
-document.querySelectorAll('#dlBody a[download]').forEach(a=>a.addEventListener('click',()=>dlLog(a.getAttribute('href').split('/').pop())));
-document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=async()=>{
-  const lab=b.textContent; b.disabled=true; b.textContent='준비 중…';
-  try{ await DL[b.dataset.dl](); dlLog(b.dataset.dl+'.csv'); $('#dlMsg').textContent='내려받기를 시작했습니다.'; }
-  catch(e){ console.error(e); $('#dlMsg').textContent='파일을 만들지 못했습니다. 잠시 후 다시 시도해 주세요.'; }
-  finally{ b.disabled=false; b.textContent=lab; }
-});
+/* ───────── 내려받기 이용 신청 확인 ─────────
+   이용 신청(이메일 인증)과 내려받기 목록은 download.html 에 있음. 여기서는 시도 비교 표 CSV 버튼만:
+   인증 기록(이 브라우저, 30일)이 있으면 바로 내려받고, 없으면 내려받기 페이지로 보냄 */
+const DL_API='https://script.google.com/macros/s/AKfycbxLmJxqNKAPs3SZlxsEBVsQTAr688fFc8jXszuZkbLVfrqmjqo8KlqrEeSASMLENQBf/exec';   // download.html 의 DL_API 와 같은 주소
+const dlPass=(()=>{try{const v=JSON.parse(localStorage.getItem('ghgDlPass')||'null'); return v&&v.token&&v.until>Date.now()?v:null;}catch(e){return null;}})();
+const dlGuard=fn=>()=>{ if(dlPass) return fn(); location.href='download.html#dlGate'; };
+const dlLog=what=>{ if(DL_API&&dlPass) fetch(DL_API,{method:'POST',body:JSON.stringify({action:'log',token:dlPass.token,file:what})}).catch(()=>{}); };
 
 
 /* ───────── 주소에 선택 상태 담기(공유 링크) ───────── */
 function syncURL(){
-  if(document.documentElement.dataset.page==='download') return;   // 내려받기 페이지 주소는 그대로
   try{
     const u=new URL(location.href), q=u.searchParams;
     q.set('gas',st.gas); q.set('year',st.year);
@@ -1712,15 +1481,9 @@ function render(){
 }
 // 상단 메뉴: 보고 있는 구역 표시
 const links=[...document.querySelectorAll('nav.main a')];
-if(PAGE==='download'){
-  // 내려받기 페이지: 메뉴의 #구역 링크는 대시보드로, '내려받기'를 현재 메뉴로 표시. 대시보드는 그리지 않음
-  links.forEach(a=>{ const h=a.getAttribute('href'); if(h.startsWith('#')) a.setAttribute('href','index.html'+h); a.classList.toggle('active',h.includes('page=download')); });
-}else{
-if(location.hash==='#download'){ location.replace('index.html?page=download'); }   // 예전 주소(index.html#download)로 온 경우
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));}),{rootMargin:'-45% 0px -50% 0px'}).observe($('#dashboard'));
 ['#compare','#about'].forEach(id=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')===id));}),{rootMargin:'-45% 0px -50% 0px'}).observe($(id)));
 initFromURL().then(()=>{ if(/^#[a-z]+$/.test(location.hash)){ const t=document.querySelector(location.hash); if(t) requestAnimationFrame(()=>t.scrollIntoView()); } });   // 다른 페이지에서 #구역 링크로 온 경우: 화면을 그린 뒤 그 구역으로
-}
 })();
 </script>
 </body>
