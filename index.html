@@ -905,7 +905,7 @@ async function drawGrid(){
     GRID.map=L.map(box,{preferCanvas:true,zoomSnap:1,attributionControl:true,   // 전국 지도만 — 확대·이동 없음
       zoomControl:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,touchZoom:false,keyboard:false,dragging:false});
     GRID.map.attributionControl.setPrefix(false); gBase();
-    // 남한 밖 지명 가림: 배경지도 바로 위 별도 층에 이웃 나라 육지(육지 색)와 그 해안 바다(바다 색)를 덮음. 흑백 필터도 배경지도와 함께 적용
+    // 한국 밖 지명 가림: 배경지도 바로 위 별도 층에 이웃 나라 육지(육지 색)와 그 해안 바다(바다 색)를 덮음. 흑백 필터도 배경지도와 함께 적용
     GRID.map.createPane('maskPane').style.zIndex=250;
     GRID.mask=L.geoJSON(GRID.nbr,{pane:'maskPane',renderer:L.svg({pane:'maskPane'}),interactive:false,style:f=>({stroke:false,fillOpacity:1,fillColor:f.properties.kind==='sea'?'#AAD3DF':'#F2EFE9'})}).addTo(GRID.map);
     // 카드 폭이 나중에 바뀌면(오른쪽 패널이 그려지거나 창 크기 변경) 지도 크기를 다시 맞추고 보던 범위로 다시 맞춤
