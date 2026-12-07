@@ -157,6 +157,12 @@ tr.item td:first-child{padding-left:32px;color:var(--text-secondary)}
 .sharecell{display:flex;align-items:center;justify-content:flex-start}
 .sharecell .track{flex:1;max-width:160px;display:flex}
 #cmp .sharecell .track{flex:0 0 90px}
+/* 시도 비교 표의 전국 비중 칸: 막대(고정 폭)와 숫자를 격자로 나란히 — 칸 너비가 내용보다 좁아져 막대가 왼쪽 열로 넘치는 일이 없도록(iPhone Safari) */
+#cmp .cmpshare{display:grid;grid-template-columns:90px 48px;column-gap:8px;align-items:center;justify-content:end}
+#cmp .cmpshare .track{display:flex;justify-content:flex-end;overflow:hidden;min-width:0}
+#cmp .cmpshare .sharebar{margin:0;border-radius:4px 0 0 4px}
+#cmp .cmpshare .num{text-align:right;white-space:nowrap}
+#cmp td.sharetd{min-width:162px}
 #cmp th[data-k]{cursor:pointer;user-select:none;transition:background .2s}
 #cmp th[data-k]:hover{background:#F0F0F0}
 #cmp th[data-k]::after{content:" ▾";color:var(--border-strong);font-size:11px}
@@ -217,7 +223,7 @@ footer{margin:40px 0 32px;color:var(--text-tertiary);font-size:12px;text-align:c
   .kpis{gap:8px} .kpi{padding:12px} .kpi .v{font-size:20px}
   .region-head h1{font-size:20px}
   .card{padding:16px} .card-head{margin:-16px -16px 16px;padding:12px 16px}
-  th,td,#secTable td{padding:9px 8px} .sharecell .track{max-width:60px} #cmp .sharecell .track{flex:0 0 56px}
+  th,td,#secTable td{padding:9px 8px} .sharecell .track{max-width:60px} #cmp .sharecell .track{flex:0 0 56px} #cmp .cmpshare{grid-template-columns:52px 46px;column-gap:6px} #cmp td.sharetd{min-width:120px}
   tr.item td:first-child{padding-left:18px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
@@ -1370,7 +1376,7 @@ function drawCompare(){
   const th=(k,l)=>`<th data-k="${k}" class="${CL(k)}" ${st.sort.k===k?`aria-sort="${dir>0?'ascending':'descending'}"`:''}>${l}</th>`;
   let h=`<thead><tr>${th('name',unitWord())}${cols.map(([k,l])=>th(k,l)).join('')}</tr></thead><tbody>`;
   rows.forEach(r=>{h+=`<tr data-i="${r.i}" class="${r.i===st.sido?'sel':''}"><td>${r.name}</td>`+cols.map(([k])=>k==='share'
-    ?`<td><div class="sharecell" style="justify-content:flex-end"><div class="track" style="max-width:110px;justify-content:flex-end"><span class="sharebar" style="width:${(r.v.share/mxShare*100).toFixed(1)}%;border-radius:4px 0 0 4px;margin:0 8px 0 0"></span></div><span class="num" style="min-width:48px">${fmt(k,r.v[k])}</span></div></td>`
+    ?`<td class="sharetd"><div class="cmpshare"><div class="track"><span class="sharebar" style="width:${(r.v.share/mxShare*100).toFixed(1)}%"></span></div><span class="num">${fmt(k,r.v[k])}</span></div></td>`
     :`<td class="num ${CL(k)}">${fmt(k,r.v[k])}</td>`).join('')+'</tr>';});
   h+=`</tbody><tfoot><tr><td>${rName(-1)}</td>`+cols.map(([k])=>`<td class="num ${CL(k)}">${k==='share'?'100.0%':fmt(k,k==='gir'?(inProv()?GIRD.sido[y][g][D.pi]:GIRD.sido[y][g].reduce((a,b)=>a+b,0)):k==='eq'?nat('emis')*gwp:isSd(k)?rel(g,k,y,p,-1):nat(k))}</td>`).join('')+'</tr></tfoot>';
   const T=$('#cmp'); T.innerHTML=h;
