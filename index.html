@@ -317,6 +317,25 @@ tr.grp td,#cmp tfoot td{background:var(--bg-subtle)}
 .refs a{color:#111;text-decoration:underline;text-underline-offset:3px}
 .refs a:hover{color:var(--red)}
 footer{color:var(--text-tertiary)}
+/* 시도 탄소중립 이행 제안 (시도를 고르면 보임) */
+.plan{margin-top:20px}
+.plan-facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.plan-fact{background:var(--bg-subtle);border-radius:var(--radius-md);padding:10px 12px;min-width:0}
+.plan-fact .l{font-size:12px;color:var(--text-tertiary);line-height:1.4}
+.plan-fact .v{font-size:18px;font-weight:700;margin-top:2px;line-height:1.3;word-break:keep-all}
+.plan-fact .v small{font-size:12px;font-weight:500;color:var(--text-tertiary);margin-left:3px}
+.plan-fact .d{font-size:12px;color:var(--text-secondary);margin-top:2px;line-height:1.45;word-break:keep-all}
+.plan-cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0 28px}
+.plan-col{min-width:0}
+.plan-col+.plan-col{padding-left:20px;border-left:1px solid var(--border-subtle)}
+.plan-col h4{font-size:15px;font-weight:700;margin-bottom:8px}
+.plan-col p{font-size:14.5px;line-height:1.65;word-break:keep-all;margin:0 0 6px}
+.plan-col .plan-src{font-size:12.5px;color:var(--text-tertiary)}
+.plan-col .plan-src a{color:inherit;text-decoration:underline}
+.plan-col ul{list-style:none;margin:0;padding:0}
+.plan-col li{position:relative;padding-left:14px;margin-bottom:6px;font-size:14.5px;line-height:1.65;color:#333;word-break:keep-all;overflow-wrap:anywhere}
+.plan-col li::before{content:"";position:absolute;left:1px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--red)}
+@media (max-width:760px){.plan-facts{grid-template-columns:repeat(2,minmax(0,1fr))} .plan-fact:last-child{grid-column:span 2} .plan-cols{grid-template-columns:1fr} .plan-col+.plan-col{padding-left:0;border-left:0;border-top:1px solid var(--border-subtle);padding-top:14px;margin-top:8px}}
 /* 한눈에 보기(자동 설명 보드) */
 .insight{margin-top:20px}
 .ins-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:0 28px}
@@ -528,6 +547,15 @@ table.map-t thead th{font-size:12px;color:var(--text-secondary);font-weight:600}
       <div class="ins-cols" id="insCols"></div>
       <p class="ins-note" id="insSmall" hidden></p>
       <p class="ins-foot">이 설명은 화면의 데이터에서 자동으로 만든 문장입니다. 생태계 흡수량은 산림뿐 아니라 농경지와 기타 식생의 광합성과 호흡을 모두 포함한 결과입니다. 부문 구분은 EDGAR 통계의 구성을 따르고, 시설 이름은 2020년 가동 기준 주요 시설 목록(발전소·제철소·정유·석유화학·시멘트·소각장·매립지·하수처리장·공항)에서 가져왔습니다. 개별 시설의 배출량을 뜻하지는 않습니다.</p>
+    </div>
+    <div class="card plan" id="planCard" hidden>
+      <div class="card-head"><div><h3 id="planTitle">탄소중립 이행 제안</h3><div class="sub" id="planSub"></div></div></div>
+      <div class="plan-facts" id="planFacts"></div>
+      <div class="plan-cols">
+        <div class="plan-col"><h4>시도 탄소중립·녹색성장 기본계획</h4><p id="planTarget"></p><p class="plan-src" id="planSrc"></p></div>
+        <div class="plan-col"><h4>하향식 결과로 본 우선 제안</h4><ul id="planProps"></ul></div>
+      </div>
+      <p class="ins-foot">연구진이 2020년 하향식 추정과 시도 기본계획(원문 또는 보도 요지)을 맞대어 정리한 제안이며, 공식 평가가 아닙니다. 기본계획 목표는 계획마다 범위(발전·산업 포함 여부, 간접배출)와 기준연도가 달라 하향식 값과 숫자로 직접 비교하지 않습니다. GIR은 LULUCF를 제외한 지역 인벤토리 직접배출이고, 주요 배출 부문은 EDGAR 사전 추정의 부문 비율입니다. 생태계 흡수(NEE)는 회계상 흡수량과 다르며 해마다 크게 변합니다.</p>
     </div>
     <div class="card" id="trendCard">
       <div class="card-head"><div><h3 id="trTitle">연도별 추이</h3><div class="sub" id="trSub"></div></div></div>
@@ -968,6 +996,8 @@ let SOCIO=null, POP=null, SGRDP=null;
 const _j=u=>fetch(u+'?v=20261203c',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
 let GIRD=null;   // 지역 온실가스 인벤토리(온실가스종합정보센터) 기체별 추정 — 비교 표의 '지역 인벤토리' 열
 Promise.all([_j('data/sido_socio.json'),_j('data/population.json'),_j('data/sigungu_grdp.json'),_j('data/gir_regional.json')]).then(([a,b,c,d])=>{SOCIO=a;POP=b;SGRDP=c;GIRD=d; if(a||b||d) render();});
+let PLANS=null;   // 시도 탄소중립 이행 제안(data/sido_plans.json): 시도를 고르면 보이는 카드
+_j('data/sido_plans.json').then(j=>{PLANS=j&&j.plans; if(PLANS) try{drawPlan();}catch(e){console.error('drawPlan',e);}});
 const isSoc=m=>m==='pc'||m==='gdp';
 const latestOf=arr=>String(Math.max(...arr));
 function socYear(m,y){              // 그 해 인구·GRDP가 없으면 null. 2025년(잠정)은 가장 최근 해 값 사용
@@ -1468,6 +1498,38 @@ async function initFromURL(){
 const citeBtn=$('#btnCite'); if(citeBtn) citeBtn.onclick=()=>{const t=$('#citeText').innerText.replace('(접속일)',`(접속일: ${new Date().toISOString().slice(0,10)})`); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{citeBtn.textContent='복사했습니다';setTimeout(()=>citeBtn.textContent='인용 문구 복사',1800);}).catch(()=>{});};
 
 /* ───────── 렌더 ───────── */
+/* ───────── 시도 탄소중립 이행 제안 ─────────
+   시도를 고르면 보임(시도 화면, 세종은 전국 화면에서 선택). 수치는 2020년(지역 인벤토리·부문 자료가 함께 있는 마지막 해) 연평균으로 계산하고,
+   기본계획 요지와 제안 문장은 data/sido_plans.json 에서 읽음 */
+const PLAN_Y=2020;
+function drawPlan(){
+  const card=$('#planCard'); if(!card) return;
+  const pi=inProv()?D.pi:(st.sido>=0?st.sido:-1),   // 시도 화면, 또는 세종처럼 시군구로 나누지 않는 시도를 고른 경우
+         code=pi>=0?D0.sido[pi].code:null, P=PLANS&&code?PLANS[code]:null;
+  card.hidden=!P; if(!P) return;
+  const y=PLAN_Y, nm=D0.sido[pi].name, ok=g=>D0.quarterly[y]&&D0.quarterly[y][g]&&D0.quarterly[y][g].emis;
+  const co2=ok('co2')?val('co2','emis',y,'a',pi,D0):NaN, nee=ok('co2')&&D0.quarterly[y].co2.nee?val('co2','nee',y,'a',pi,D0):NaN;
+  const ch4=ok('ch4')?val('ch4','emis',y,'a',pi,D0):NaN;
+  const gir=g=>{ const v=GIRD&&GIRD.sido[y]&&GIRD.sido[y][g]?GIRD.sido[y][g][pi]:null; return v==null?NaN:v; };
+  const r1=co2/gir('co2'), r2=ch4/gir('ch4');
+  let secTxt='–';
+  try{ const sc=sectors('co2',y,'a',pi,D0), tot=Object.values(sc).reduce((a,b)=>a+b,0);
+       secTxt=Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>`${secLab(k,'co2')} ${nf(v/tot*100,0)}%`).join(', '); }catch(e){}
+  const fact=(l,v,u,d)=>`<div class="plan-fact"><div class="l">${l}</div><div class="v">${v}${u?`<small>${u}</small>`:''}</div>${d?`<div class="d">${d}</div>`:''}</div>`;
+  const rTxt=r=>isFinite(r)?nf(r,2)+'배':'–';
+  $('#planFacts').innerHTML=
+    fact('CO₂ 배출량 (하향식)',isFinite(co2)?nf(co2/1e6,1):'–','Mt/yr')+
+    fact('CO₂ 하향식 ÷ GIR',rTxt(r1),'',isFinite(r1)?(r1>=1.1?'인벤토리보다 큼':r1<=0.8?'인벤토리보다 작음':'비슷함'):'')+
+    fact('생태계 흡수 (배출 대비)',isFinite(nee)&&isFinite(co2)?(nee>0?'순배출':nf(-nee/co2*100,0)+'%'):'–','',isFinite(nee)?(nee>0?`생태계가 ${nf(nee/1e6,1)} Mt/yr 배출`:`${nf(-nee/1e6,1)} Mt/yr 흡수`):'')+
+    fact('CH₄ 하향식 ÷ GIR',rTxt(r2),'',isFinite(r2)?(r2>=1.1?'인벤토리보다 큼':r2<=0.8?'인벤토리보다 작음':'비슷함'):'')+
+    `<div class="plan-fact"><div class="l">주요 CO₂ 배출 부문</div><div class="d" style="font-size:13px;color:var(--text-primary);margin-top:4px">${secTxt}</div></div>`;
+  $('#planTitle').textContent=`${nm} 탄소중립 이행 제안`;
+  $('#planSub').textContent=`${y}년 하향식 추정 기준(지금 고른 연도와 관계없이 ${y}년) · 시도 기본계획과 맞대어 본 제안`;
+  $('#planTarget').textContent=P.plan;
+  const src=P.src||[]; $('#planSrc').innerHTML=src[1]?`출처: <a href="${src[1]}" target="_blank" rel="noopener">${src[0]}</a>`:'';
+  $('#planProps').innerHTML=(P.props||[]).map(t=>`<li>${t}</li>`).join('');
+}
+
 function render(){
   document.body.dataset.gas=st.gas;
   document.querySelectorAll('.gas-btn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gas===st.gas));
@@ -1484,7 +1546,7 @@ function render(){
   $('#fPeriod').hidden=inv; $('#segMetric').hidden=gridOn()||document.querySelectorAll('#segMetric button').length<2;
   const note=$('#n2oNote'); note.hidden=!inv;
   if(inv) note.textContent=`N₂O는 대기 역산 결과가 아니라 ${D.n2o.source} 상향식 인벤토리(0.1° 격자, 연 단위)를 시도별로 집계한 값입니다. 관측으로 보정되지 않았으며 농도·불확실성·분기 데이터는 없습니다.`;
-  [drawMap,drawKpis,drawInsight,drawQuarterly,drawTrend,drawSectors,drawMonthly,drawCompare,syncURL].forEach(f=>{try{f();}catch(e){console.error(f.name,e);}});   // 한 영역의 오류가 다른 영역을 막지 않도록
+  [drawMap,drawKpis,drawInsight,drawPlan,drawQuarterly,drawTrend,drawSectors,drawMonthly,drawCompare,syncURL].forEach(f=>{try{f();}catch(e){console.error(f.name,e);}});   // 한 영역의 오류가 다른 영역을 막지 않도록
 }
 // 상단 메뉴: 보고 있는 구역 표시
 const links=[...document.querySelectorAll('nav.main a')];
