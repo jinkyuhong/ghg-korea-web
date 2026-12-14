@@ -552,10 +552,10 @@ table.map-t thead th{font-size:12px;color:var(--text-secondary);font-weight:600}
       <div class="card-head"><div><h3 id="planTitle">탄소중립 이행 제안</h3><div class="sub" id="planSub"></div></div></div>
       <div class="plan-facts" id="planFacts"></div>
       <div class="plan-cols">
-        <div class="plan-col"><h4>시도 탄소중립·녹색성장 기본계획</h4><p id="planTarget"></p><p class="plan-src" id="planSrc"></p></div>
+        <div class="plan-col"><h4 id="planHead">제1차 탄소중립·녹색성장 기본계획 (2024–2033)</h4><p id="planTarget"></p><p class="plan-src" id="planSrc"></p></div>
         <div class="plan-col"><h4>하향식 결과로 본 우선 제안</h4><ul id="planProps"></ul></div>
       </div>
-      <p class="ins-foot">연구진이 2020년 하향식 추정과 시도 기본계획(원문 또는 보도 요지)을 맞대어 정리한 제안이며, 공식 평가가 아닙니다. 기본계획 목표는 계획마다 범위(발전·산업 포함 여부, 간접배출)와 기준연도가 달라 하향식 값과 숫자로 직접 비교하지 않습니다. GIR은 LULUCF를 제외한 지역 인벤토리 직접배출이고, 주요 배출 부문은 EDGAR 사전 추정의 부문 비율입니다. 생태계 흡수(NEE)는 회계상 흡수량과 다르며 해마다 크게 변합니다.</p>
+      <p class="ins-foot">연구진이 2020년 하향식 추정과 각 시도의 제1차 탄소중립·녹색성장 기본계획(「탄소중립기본법」에 따른 10년 단위 법정 계획, 2024–2033; 원문 또는 보도 요지)을 맞대어 정리한 제안이며, 공식 평가가 아닙니다. 기본계획 목표는 시도마다 범위(발전·산업 포함 여부, 간접배출)와 기준연도가 달라 하향식 값과 숫자로 직접 비교하지 않습니다. GIR은 LULUCF를 제외한 지역 인벤토리 직접배출이고, 주요 배출 부문은 EDGAR 사전 추정의 부문 비율입니다. 생태계 흡수(NEE)는 회계상 흡수량과 다르며 해마다 크게 변합니다.</p>
     </div>
     <div class="card" id="trendCard">
       <div class="card-head"><div><h3 id="trTitle">연도별 추이</h3><div class="sub" id="trSub"></div></div></div>
@@ -653,7 +653,7 @@ table.map-t thead th{font-size:12px;color:var(--text-secondary);font-weight:600}
           <li>국가 공식 통계: <a href="https://www.gir.go.kr" target="_blank" rel="noopener">온실가스종합정보센터(GIR)</a></li>
           <li>값을 인용할 때는 위 참고문헌 두 편과 아래 문구를 함께 표기</li>
         </ul>
-        <div class="cite-box"><span id="citeText">연세대학교 미기상학 연구실 (2026) 온실가스 포털: 지자체별 온실가스 배출량 및 농도 — WRF-Chem/DART 대기 역산 추정치. https://jinkyuhong.github.io/ghg-korea-web/ (접속일)</span><br><button type="button" class="btn-sm" id="btnCite">인용 문구 복사</button></div>
+        <div class="cite-box"><span id="citeText">연세대학교 미기상학 연구실 (2026) 온실가스 포털: 지자체별 온실가스 배출량 및 농도 — WRF-Chem/DART 대기 역산 추정치. https://ghginfo.kr/ (접속일)</span><br><button type="button" class="btn-sm" id="btnCite">인용 문구 복사</button></div>
         <ul style="margin-top:12px">
           <li>공유 링크: 지역·기체·연도를 고르면 주소창 주소에 선택이 담김(그대로 복사해 공유)</li>
           <li>1인당 배출량: 행정안전부 주민등록인구(각 해 12월 말, 시도·시군구) 사용 · GRDP당 배출량: 시도는 국가데이터처 「지역소득」 지역내총생산(명목, 2020년 기준년, 2017년부터), 시군구는 KOSIS e-지방지표 「GRDP(시군구)」(각 시도 작성, 당해년가격) 사용 · 일반구(예: 수원시 장안구)는 GRDP가 시 단위로만 있어 같은 시의 구를 합쳐 계산 · 시군구 GRDP는 광주·전남 자료가 없고 2015–2019년은 서울·부산·인천·경기·강원·충북·전북만 있음 · 2025년은 가장 최근 해 값 사용</li>
@@ -1524,7 +1524,8 @@ function drawPlan(){
     fact('CH₄ 하향식 ÷ GIR',rTxt(r2),'',isFinite(r2)?(r2>=1.1?'인벤토리보다 큼':r2<=0.8?'인벤토리보다 작음':'비슷함'):'')+
     `<div class="plan-fact"><div class="l">주요 CO₂ 배출 부문</div><div class="d" style="font-size:13px;color:var(--text-primary);margin-top:4px">${secTxt}</div></div>`;
   $('#planTitle').textContent=`${nm} 탄소중립 이행 제안`;
-  $('#planSub').textContent=`${y}년 하향식 추정 기준(지금 고른 연도와 관계없이 ${y}년) · 시도 기본계획과 맞대어 본 제안`;
+  $('#planSub').textContent=`${y}년 하향식 추정 기준(지금 고른 연도와 관계없이 ${y}년) · ${nm} 제1차 탄소중립·녹색성장 기본계획과 맞대어 본 제안`;
+  $('#planHead').textContent=`${nm} 제1차 탄소중립·녹색성장 기본계획 (2024–2033)`;
   $('#planTarget').textContent=P.plan;
   const src=P.src||[]; $('#planSrc').innerHTML=src[1]?`출처: <a href="${src[1]}" target="_blank" rel="noopener">${src[0]}</a>`:'';
   $('#planProps').innerHTML=(P.props||[]).map(t=>`<li>${t}</li>`).join('');

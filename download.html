@@ -633,7 +633,7 @@ const csvEsc=v=>{if(v==null||v==='')return ''; const t=String(v); return /[",\n]
 const rnd=(x,d=3)=>(x==null||!isFinite(x))?'':Math.round(x*10**d)/10**d;
 const hasDs=(ds,g,k,y)=>!!(ds.quarterly[y]&&ds.quarterly[y][g]&&ds.quarterly[y][g][k]);
 const GASES=()=>['co2','ch4'].concat(HAS_N2O?['n2o']:[]);
-const SRC_NOTE=['출처: 온실가스 포털(연세대학교 미기상학 연구실) https://jinkyuhong.github.io/ghg-korea-web/ · 국가 공식 통계 아님',
+const SRC_NOTE=['출처: 온실가스 포털(연세대학교 미기상학 연구실) https://ghginfo.kr/ · 국가 공식 통계 아님',
   'CO2·CH4: WRF-Chem/DART 대기 역산 사후 추정(Kwon et al., 2026, GMD 19, 7325–7347; Hong et al., 2026, Data in Brief 67, 112868) · N2O: EDGAR 인벤토리',
   '단위: 배출·흡수량 t/yr(분기 값은 분기 평균의 연환산율), CO2eq는 GWP100 AR5(CH4 28, N2O 265), 농도 CO2 ppm·CH4 ppb, 불확실성 %(앙상블 표준편차/값)',
   '인구: 행정안전부 주민등록인구(12월 말) · 지역내총생산(명목): 시도 = 국가데이터처 「지역소득」(2020년 기준년), 시군구 = KOSIS e-지방지표 GRDP(시군구)(일반구는 시 전체 값)',

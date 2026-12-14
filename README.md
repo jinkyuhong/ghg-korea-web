@@ -48,7 +48,7 @@ git commit -m "시도별 CO2·CH4 대시보드로 재구성"
 git push origin main
 ```
 GitHub 저장소 → Settings → Pages → Source를 `Deploy from a branch`, Branch를 `main` / `/ (root)`로 지정하면
-`https://jinkyuhong.github.io/ghg-korea-web/` 에서 열립니다.
+`https://ghginfo.kr/` 에서 열립니다.
 
 ## 집계 방법 요약
 
